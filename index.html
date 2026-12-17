@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atelier de déduction naturelle</title>
+    <meta
+      name="claude:search"
+      content="Un jeu éducatif pour apprendre la déduction naturelle en logique du premier ordre. On pose librement des boîtes de règles colorées sur un canevas, façon Scratch ou éditeur de nœuds, et on relie leurs sorties aux entrées par des fils ; des cadres délimitent la portée des hypothèses. Une suite de niveaux progressifs en français et en anglais, avec progression sauvegardée."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=STIX+Two+Text:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"><i class="lg1"></i><i class="lg2"></i><i class="lg3"></i></span>
+        <h1 id="appTitle">Atelier de déduction naturelle</h1>
+      </div>
+      <nav class="top-actions">
+        <button id="btnLevels" class="btn btn-main"></button>
+        <button id="btnUndo" class="btn" title="Ctrl+Z"></button>
+        <div class="lang" role="group" aria-label="Langue / Language">
+          <button data-lang="fr">FR</button><button data-lang="en">EN</button>
+        </div>
+        <div class="helpwrap">
+          <button id="btnHelp" class="btn help-btn" aria-haspopup="menu" aria-expanded="false">?</button>
+          <div class="ctxmenu helpmenu" id="helpMenu" role="menu" hidden>
+            <button role="menuitem" data-help="keys" id="helpKeysItem"></button>
+            <button role="menuitem" data-help="license" id="helpLicenseItem"></button>
+            <button role="menuitem" data-help="cookies" id="helpCookiesItem"></button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <aside class="palette" id="palette" aria-label="Règles"></aside>
+      <section class="stage">
+        <div class="stagebar">
+          <div class="seq" id="seq"></div>
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+          <div class="seltools invisible" id="selTools"></div>
+          <div class="zoom">
+            <span class="views invisible" id="views"
+              ><button class="btn sm view-btn" id="btnTree"></button
+              ><button class="btn sm view-btn" id="btnText"></button
+            ></span>
+            <button class="btn sm" id="btnReset"></button>
+            <button class="btn sm" id="btnSeek"></button>
+            <button class="btn sm toggle" id="btnWires" aria-pressed="false"></button>
+            <button class="btn sm" id="btnCenter"></button>
+            <span class="zoomctl"
+              ><button class="btn" id="zOut" aria-label="−">−</button><span id="zLbl">100%</span
+              ><button class="btn" id="zIn" aria-label="+">+</button></span
+            >
+          </div>
+        </div>
+        <div class="canvas" id="canvas">
+          <div class="sizer" id="sizer">
+            <div class="world" id="world">
+              <div id="boxes"></div>
+              <svg id="wires" xmlns="http://www.w3.org/2000/svg"></svg>
+              <button class="wire-x" id="wireX" hidden>×</button>
+              <div class="marquee" id="marquee" hidden></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <aside class="info" id="info"></aside>
+    </main>
+
+    <div class="tip" id="tip" role="tooltip" hidden></div>
+    <div class="ctxmenu" id="ctxMenu" role="menu" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="modal" id="modal" hidden>
+      <div class="modal-card" id="modalCard" role="dialog" aria-modal="true"></div>
+    </div>
+
+    <!-- Scripts classiques : l'atelier s'ouvre aussi directement (file://). D'abord le sommaire des
+     niveaux, puis l'application, écrite en TypeScript (src/) et assemblée dans dist/app.js par
+     « npm run build ». Les fichiers de niveaux sont chargés ensuite par l'application. -->
+    <script src="levels/index.js"></script>
+    <script src="dist/app.js"></script>
+  </body>
+</html>
